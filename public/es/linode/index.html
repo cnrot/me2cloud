@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>Las 25 regiones de Akamai (Linode) que medimos</h2><p>Akamai (Linode) se mide con sus puntos de Object Storage. Elige las regiones arriba y pulsa Empezar prueba; cada solicitud va desde tu navegador directamente a Akamai (Linode).</p><div class="lp-ct"><h3>Asia</h3><ul class="lp-rs"><li>Singapur<code>ap-south</code></li><li>Chennai · India<code>in-maa</code></li><li>Osaka · Japón<code>jp-osa</code></li><li>Yakarta · Indonesia<code>id-cgk</code></li><li>Bombay 2 · India<code>in-bom-2</code></li><li>Singapur 2 · Singapur<code>sg-sin-2</code></li><li>Tokio 3 · Japón<code>jp-tyo-3</code></li></ul></div><div class="lp-ct"><h3>Norteamérica</h3><ul class="lp-rs"><li>Newark · Estados Unidos<code>us-east</code></li><li>Atlanta · Estados Unidos<code>us-southeast</code></li><li>Miami · Estados Unidos<code>us-mia</code></li><li>Los Ángeles · Estados Unidos<code>us-lax</code></li><li>Washington 2 · Estados Unidos<code>us-iad-2</code></li><li>Seattle · Estados Unidos<code>us-sea</code></li><li>Chicago · Estados Unidos<code>us-ord</code></li><li>Washington · Estados Unidos<code>us-iad</code></li></ul></div><div class="lp-ct"><h3>Europa</h3><ul class="lp-rs"><li>Fráncfort · Alemania<code>eu-central</code></li><li>Londres 2 · Reino Unido<code>gb-lon</code></li><li>Estocolmo · Suecia<code>se-sto</code></li><li>Madrid · España<code>es-mad</code></li><li>Milán · Italia<code>it-mil</code></li><li>Ámsterdam · Países Bajos<code>nl-ams</code></li><li>Fráncfort 2 · Alemania<code>de-fra-2</code></li><li>París · Francia<code>fr-par</code></li></ul></div><div class="lp-ct"><h3>Oceanía</h3><ul class="lp-rs"><li>Melbourne · Australia<code>au-mel</code></li></ul></div><div class="lp-ct"><h3>Sudamérica</h3><ul class="lp-rs"><li>São Paulo · Brasil<code>br-gru</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>Las 25 regiones de Akamai (Linode) que medimos</h2><p>Akamai (Linode) se mide con sus puntos de Object Storage. Elige las regiones arriba y pulsa Empezar prueba; cada solicitud va desde tu navegador directamente a Akamai (Linode).</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=us-east-1.linodeobjects.com" hidden><a>Ping a un punto de Akamai (Linode) desde 16 ubicaciones</a></span><span data-tool="reach" data-tool-path="?t=us-east-1.linodeobjects.com" hidden><a>Comprobar si se puede llegar desde fuera</a></span><span data-tool="check" hidden><a>Hacer un chequeo completo</a></span></p><div class="lp-ct"><h3>Asia</h3><ul class="lp-rs"><li>Singapur<code>ap-south</code></li><li>Chennai · India<code>in-maa</code></li><li>Osaka · Japón<code>jp-osa</code></li><li>Yakarta · Indonesia<code>id-cgk</code></li><li>Bombay 2 · India<code>in-bom-2</code></li><li>Singapur 2 · Singapur<code>sg-sin-2</code></li><li>Tokio 3 · Japón<code>jp-tyo-3</code></li></ul></div><div class="lp-ct"><h3>Norteamérica</h3><ul class="lp-rs"><li>Newark · Estados Unidos<code>us-east</code></li><li>Atlanta · Estados Unidos<code>us-southeast</code></li><li>Miami · Estados Unidos<code>us-mia</code></li><li>Los Ángeles · Estados Unidos<code>us-lax</code></li><li>Washington 2 · Estados Unidos<code>us-iad-2</code></li><li>Seattle · Estados Unidos<code>us-sea</code></li><li>Chicago · Estados Unidos<code>us-ord</code></li><li>Washington · Estados Unidos<code>us-iad</code></li></ul></div><div class="lp-ct"><h3>Europa</h3><ul class="lp-rs"><li>Fráncfort · Alemania<code>eu-central</code></li><li>Londres 2 · Reino Unido<code>gb-lon</code></li><li>Estocolmo · Suecia<code>se-sto</code></li><li>Madrid · España<code>es-mad</code></li><li>Milán · Italia<code>it-mil</code></li><li>Ámsterdam · Países Bajos<code>nl-ams</code></li><li>Fráncfort 2 · Alemania<code>de-fra-2</code></li><li>París · Francia<code>fr-par</code></li></ul></div><div class="lp-ct"><h3>Oceanía</h3><ul class="lp-rs"><li>Melbourne · Australia<code>au-mel</code></li></ul></div><div class="lp-ct"><h3>Sudamérica</h3><ul class="lp-rs"><li>São Paulo · Brasil<code>br-gru</code></li></ul></div></section>
   <nav class="vlinks" aria-label="Medir un solo proveedor"><b>Medir un solo proveedor</b><a href="/es/aws/">AWS</a><a href="/es/oracle/">Oracle Cloud</a><a href="/es/vultr/">Vultr</a><a href="/es/azure/">Microsoft Azure</a><a href="/es/gcp/">Google Cloud</a><a href="/es/aliyun/">Alibaba Cloud</a><a href="/es/tencent/">Tencent Cloud</a><a href="/es/huawei/">Huawei Cloud</a><a href="/es/linode/" aria-current="page">Akamai (Linode)</a><a href="/es/digitalocean/">DigitalOcean</a><a href="/es/ovh/">OVHcloud</a><a href="/es/hetzner/">Hetzner</a><a href="/es/ibm/">IBM Cloud</a><a href="/es/scaleway/">Scaleway</a><a href="/es/volcengine/">Volcengine</a><a href="/es/baidu/">Baidu AI Cloud</a><a href="/es/naver/">Naver Cloud</a><a href="/es/ionos/">IONOS Cloud</a><a href="/es/aruba/">Aruba Cloud</a><a href="/es/leaseweb/">Leaseweb</a><a href="/es/gcore/">Gcore</a><a href="/es/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"es","paths":{"en":"/linode/","zh-CN":"/zh-cn/linode/","zh-TW":"/zh-tw/linode/","ja":"/ja/linode/","ko":"/ko/linode/","es":"/es/linode/","fr":"/fr/linode/","de":"/de/linode/","pt":"/pt/linode/","ru":"/ru/linode/"},"page":{"vendor":"linode"}}</script>
-<script src="/assets/l.es.23d9295b46.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.es.3c291ae238.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

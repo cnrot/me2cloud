@@ -226,7 +226,13 @@ export async function build({ check = false } = {}) {
       if (v) {
         const eps = E.endpoints.filter(e => e.vendor === v);
         const groups = ["as", "na", "eu", "oc", "sa", "me", "af", "xx"].map(c => [c, eps.filter(e => e.continent === c)]).filter(([, l]) => l.length);
-        landing = `<section class="card lp" id="lpRegions"><h2>${esc(fill(TN("lp_h2", n), { v: vn(v), n }))}</h2><p>${esc(fill(T("lp_intro"), { v: vn(v), k: vk(v) }))}</p>` +
+        // related tools: the target is one of the provider's endpoints, filled only when the shell names the tool
+        let relHost = ""; try { relHost = new URL(eps[0].url).hostname; } catch (e) {}
+        const relQ = relHost ? "?t=" + encodeURIComponent(relHost) : "";
+        const rel = `<p class="lp-rel"><span data-tool="ping"${relQ ? ` data-tool-path="${esc(relQ)}"` : ""} hidden><a>${esc(fill(T("lp_ping"), { v: vn(v) }))}</a></span>` +
+          `<span data-tool="reach"${relQ ? ` data-tool-path="${esc(relQ)}"` : ""} hidden><a>${esc(T("lp_reach"))}</a></span>` +
+          `<span data-tool="check" hidden><a>${esc(T("lp_check"))}</a></span></p>`;
+        landing = `<section class="card lp" id="lpRegions"><h2>${esc(fill(TN("lp_h2", n), { v: vn(v), n }))}</h2><p>${esc(fill(T("lp_intro"), { v: vn(v), k: vk(v) }))}</p>${rel}` +
           groups.map(([c, l]) => `<div class="lp-ct"><h3>${esc(T("ct_" + c))}</h3><ul class="lp-rs">${l.map(e => `<li>${esc(e.city === "?" ? e.region : e.city === enRegion(e.country) ? country(e.country) : city(e.city))}${e.country && e.country !== "--" && e.city !== enRegion(e.country) ? " · " + esc(country(e.country)) : ""}<code>${esc(e.region)}</code></li>`).join("")}</ul></div>`).join("") + `</section>`;
       }
       // a provider's page tests that provider only; the whole comparison is one link away, on the home page in this language

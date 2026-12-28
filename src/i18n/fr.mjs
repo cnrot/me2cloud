@@ -434,6 +434,7 @@ export default {
   lp_h2: "Les {n} régions {v} que nous testons",
   lp_h2_one: "La {n} région {v} que nous testons",
   lp_intro: "{v} est mesuré via ses points {k}. Choisissez les régions ci-dessus et cliquez sur Lancer le test : chaque requête part de votre navigateur directement vers {v}.",
+  lp_ping: "Ping d’un point {v} depuis 16 emplacements", lp_reach: "Vérifier s’il est joignable depuis l’extérieur", lp_check: "Faire un bilan complet",
   lp_all: "Testez les {v} clouds et leurs {n} régions pour voir lequel est le plus proche",
   nav_h: "Tester un seul fournisseur",
   ipTip: "En mode IPv6, les régions sans IPv6 sont signalées.",

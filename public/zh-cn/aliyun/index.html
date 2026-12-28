@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>我们测的 29 个阿里云区域</h2><p>阿里云用它的 OSS 地址测速。在上面选好区域，点「开始测试」，每个请求都由你的浏览器直接发给阿里云。</p><div class="lp-ct"><h3>亚洲</h3><ul class="lp-rs"><li>杭州 · 中国<code>cn-hangzhou</code></li><li>上海 · 中国<code>cn-shanghai</code></li><li>南京 · 中国<code>cn-nanjing</code></li><li>福州 · 中国<code>cn-fuzhou</code></li><li>武汉 · 中国<code>cn-wuhan-lr</code></li><li>青岛 · 中国<code>cn-qingdao</code></li><li>北京 · 中国<code>cn-beijing</code></li><li>张家口 · 中国<code>cn-zhangjiakou</code></li><li>呼和浩特 · 中国<code>cn-huhehaote</code></li><li>乌兰察布 · 中国<code>cn-wulanchabu</code></li><li>深圳 · 中国<code>cn-shenzhen</code></li><li>河源 · 中国<code>cn-heyuan</code></li><li>广州 · 中国<code>cn-guangzhou</code></li><li>成都 · 中国<code>cn-chengdu</code></li><li>香港 · 中国香港特别行政区<code>cn-hongkong</code></li><li>东京 · 日本<code>ap-northeast-1</code></li><li>首尔 · 韩国<code>ap-northeast-2</code></li><li>新加坡<code>ap-southeast-1</code></li><li>吉隆坡 · 马来西亚<code>ap-southeast-3</code></li><li>雅加达 · 印度尼西亚<code>ap-southeast-5</code></li><li>马尼拉 · 菲律宾<code>ap-southeast-6</code></li><li>曼谷 · 泰国<code>ap-southeast-7</code></li></ul></div><div class="lp-ct"><h3>北美</h3><ul class="lp-rs"><li>硅谷 · 美国<code>us-west-1</code></li><li>弗吉尼亚 · 美国<code>us-east-1</code></li><li>墨西哥城 · 墨西哥<code>na-south-1</code></li></ul></div><div class="lp-ct"><h3>欧洲</h3><ul class="lp-rs"><li>法兰克福 · 德国<code>eu-central-1</code></li><li>伦敦 · 英国<code>eu-west-1</code></li></ul></div><div class="lp-ct"><h3>中东</h3><ul class="lp-rs"><li>迪拜 · 阿拉伯联合酋长国<code>me-east-1</code></li><li>利雅得 · 沙特阿拉伯<code>me-central-1</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>我们测的 29 个阿里云区域</h2><p>阿里云用它的 OSS 地址测速。在上面选好区域，点「开始测试」，每个请求都由你的浏览器直接发给阿里云。</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=oss-cn-hangzhou.aliyuncs.com" hidden><a>从 16 个地区 Ping 一个 阿里云 地址</a></span><span data-tool="reach" data-tool-path="?t=oss-cn-hangzhou.aliyuncs.com" hidden><a>看能不能从外面连上</a></span><span data-tool="check" hidden><a>做一次完整体检</a></span></p><div class="lp-ct"><h3>亚洲</h3><ul class="lp-rs"><li>杭州 · 中国<code>cn-hangzhou</code></li><li>上海 · 中国<code>cn-shanghai</code></li><li>南京 · 中国<code>cn-nanjing</code></li><li>福州 · 中国<code>cn-fuzhou</code></li><li>武汉 · 中国<code>cn-wuhan-lr</code></li><li>青岛 · 中国<code>cn-qingdao</code></li><li>北京 · 中国<code>cn-beijing</code></li><li>张家口 · 中国<code>cn-zhangjiakou</code></li><li>呼和浩特 · 中国<code>cn-huhehaote</code></li><li>乌兰察布 · 中国<code>cn-wulanchabu</code></li><li>深圳 · 中国<code>cn-shenzhen</code></li><li>河源 · 中国<code>cn-heyuan</code></li><li>广州 · 中国<code>cn-guangzhou</code></li><li>成都 · 中国<code>cn-chengdu</code></li><li>香港 · 中国香港特别行政区<code>cn-hongkong</code></li><li>东京 · 日本<code>ap-northeast-1</code></li><li>首尔 · 韩国<code>ap-northeast-2</code></li><li>新加坡<code>ap-southeast-1</code></li><li>吉隆坡 · 马来西亚<code>ap-southeast-3</code></li><li>雅加达 · 印度尼西亚<code>ap-southeast-5</code></li><li>马尼拉 · 菲律宾<code>ap-southeast-6</code></li><li>曼谷 · 泰国<code>ap-southeast-7</code></li></ul></div><div class="lp-ct"><h3>北美</h3><ul class="lp-rs"><li>硅谷 · 美国<code>us-west-1</code></li><li>弗吉尼亚 · 美国<code>us-east-1</code></li><li>墨西哥城 · 墨西哥<code>na-south-1</code></li></ul></div><div class="lp-ct"><h3>欧洲</h3><ul class="lp-rs"><li>法兰克福 · 德国<code>eu-central-1</code></li><li>伦敦 · 英国<code>eu-west-1</code></li></ul></div><div class="lp-ct"><h3>中东</h3><ul class="lp-rs"><li>迪拜 · 阿拉伯联合酋长国<code>me-east-1</code></li><li>利雅得 · 沙特阿拉伯<code>me-central-1</code></li></ul></div></section>
   <nav class="vlinks" aria-label="按厂商测"><b>按厂商测</b><a href="/zh-cn/aws/">AWS</a><a href="/zh-cn/oracle/">甲骨文云</a><a href="/zh-cn/vultr/">Vultr</a><a href="/zh-cn/azure/">微软 Azure</a><a href="/zh-cn/gcp/">Google Cloud</a><a href="/zh-cn/aliyun/" aria-current="page">阿里云</a><a href="/zh-cn/tencent/">腾讯云</a><a href="/zh-cn/huawei/">华为云</a><a href="/zh-cn/linode/">Akamai (Linode)</a><a href="/zh-cn/digitalocean/">DigitalOcean</a><a href="/zh-cn/ovh/">OVHcloud</a><a href="/zh-cn/hetzner/">Hetzner</a><a href="/zh-cn/ibm/">IBM Cloud</a><a href="/zh-cn/scaleway/">Scaleway</a><a href="/zh-cn/volcengine/">火山引擎</a><a href="/zh-cn/baidu/">百度智能云</a><a href="/zh-cn/naver/">Naver Cloud</a><a href="/zh-cn/ionos/">IONOS Cloud</a><a href="/zh-cn/aruba/">Aruba Cloud</a><a href="/zh-cn/leaseweb/">Leaseweb</a><a href="/zh-cn/gcore/">Gcore</a><a href="/zh-cn/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"zh-CN","paths":{"en":"/aliyun/","zh-CN":"/zh-cn/aliyun/","zh-TW":"/zh-tw/aliyun/","ja":"/ja/aliyun/","ko":"/ko/aliyun/","es":"/es/aliyun/","fr":"/fr/aliyun/","de":"/de/aliyun/","pt":"/pt/aliyun/","ru":"/ru/aliyun/"},"page":{"vendor":"aliyun"}}</script>
-<script src="/assets/l.zh-cn.e43ce4df4b.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.zh-cn.9e91811d94.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

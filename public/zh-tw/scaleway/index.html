@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>我們測的 4 個Scaleway區域</h2><p>Scaleway透過它的 物件儲存 網址測速。在上方選好區域，按「開始測試」，每個請求都由你的瀏覽器直接送到Scaleway。</p><div class="lp-ct"><h3>歐洲</h3><ul class="lp-rs"><li>巴黎 · 法國<code>fr-par</code></li><li>阿姆斯特丹 · 荷蘭<code>nl-ams</code></li><li>華沙 · 波蘭<code>pl-waw</code></li><li>米蘭 · 義大利<code>it-mil</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>我們測的 4 個Scaleway區域</h2><p>Scaleway透過它的 物件儲存 網址測速。在上方選好區域，按「開始測試」，每個請求都由你的瀏覽器直接送到Scaleway。</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=s3.fr-par.scw.cloud" hidden><a>從 16 個地區 Ping 一個 Scaleway 位址</a></span><span data-tool="reach" data-tool-path="?t=s3.fr-par.scw.cloud" hidden><a>看能不能從外面連上</a></span><span data-tool="check" hidden><a>做一次完整健檢</a></span></p><div class="lp-ct"><h3>歐洲</h3><ul class="lp-rs"><li>巴黎 · 法國<code>fr-par</code></li><li>阿姆斯特丹 · 荷蘭<code>nl-ams</code></li><li>華沙 · 波蘭<code>pl-waw</code></li><li>米蘭 · 義大利<code>it-mil</code></li></ul></div></section>
   <nav class="vlinks" aria-label="依業者測試"><b>依業者測試</b><a href="/zh-tw/aws/">AWS</a><a href="/zh-tw/oracle/">Oracle Cloud</a><a href="/zh-tw/vultr/">Vultr</a><a href="/zh-tw/azure/">Microsoft Azure</a><a href="/zh-tw/gcp/">Google Cloud</a><a href="/zh-tw/aliyun/">阿里雲</a><a href="/zh-tw/tencent/">騰訊雲</a><a href="/zh-tw/huawei/">華為雲</a><a href="/zh-tw/linode/">Akamai (Linode)</a><a href="/zh-tw/digitalocean/">DigitalOcean</a><a href="/zh-tw/ovh/">OVHcloud</a><a href="/zh-tw/hetzner/">Hetzner</a><a href="/zh-tw/ibm/">IBM Cloud</a><a href="/zh-tw/scaleway/" aria-current="page">Scaleway</a><a href="/zh-tw/volcengine/">火山引擎</a><a href="/zh-tw/baidu/">百度智能雲</a><a href="/zh-tw/naver/">Naver Cloud</a><a href="/zh-tw/ionos/">IONOS Cloud</a><a href="/zh-tw/aruba/">Aruba Cloud</a><a href="/zh-tw/leaseweb/">Leaseweb</a><a href="/zh-tw/gcore/">Gcore</a><a href="/zh-tw/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"zh-TW","paths":{"en":"/scaleway/","zh-CN":"/zh-cn/scaleway/","zh-TW":"/zh-tw/scaleway/","ja":"/ja/scaleway/","ko":"/ko/scaleway/","es":"/es/scaleway/","fr":"/fr/scaleway/","de":"/de/scaleway/","pt":"/pt/scaleway/","ru":"/ru/scaleway/"},"page":{"vendor":"scaleway"}}</script>
-<script src="/assets/l.zh-tw.62683a811d.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.zh-tw.4603a57aa8.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

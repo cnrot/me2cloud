@@ -435,6 +435,7 @@ export default {
   lp_h2: "Las {n} regiones de {v} que medimos",
   lp_h2_one: "La {n} región de {v} que medimos",
   lp_intro: "{v} se mide con sus puntos de {k}. Elige las regiones arriba y pulsa Empezar prueba; cada solicitud va desde tu navegador directamente a {v}.",
+  lp_ping: "Ping a un punto de {v} desde 16 ubicaciones", lp_reach: "Comprobar si se puede llegar desde fuera", lp_check: "Hacer un chequeo completo",
   lp_all: "Mide las {v} nubes y sus {n} regiones para ver cuál te queda más cerca",
   nav_h: "Medir un solo proveedor",
   ipTip: "En modo IPv6, las regiones sin IPv6 aparecen marcadas.",

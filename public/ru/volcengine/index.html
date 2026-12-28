@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>6 регионов Volcengine, которые мы проверяем</h2><p>Volcengine замеряется через точки TOS. Выберите регионы выше и нажмите «Начать тест»; каждый запрос идёт из вашего браузера прямо к Volcengine.</p><div class="lp-ct"><h3>Азия</h3><ul class="lp-rs"><li>Пекин · Китай<code>cn-beijing</code></li><li>Шанхай · Китай<code>cn-shanghai</code></li><li>Гуанчжоу · Китай<code>cn-guangzhou</code></li><li>Гонконг · Гонконг (САР)<code>cn-hongkong</code></li><li>Джохор · Малайзия<code>ap-southeast-1</code></li><li>Джакарта · Индонезия<code>ap-southeast-3</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>6 регионов Volcengine, которые мы проверяем</h2><p>Volcengine замеряется через точки TOS. Выберите регионы выше и нажмите «Начать тест»; каждый запрос идёт из вашего браузера прямо к Volcengine.</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=tos-cn-beijing.volces.com" hidden><a>Пинг точки Volcengine из 16 регионов</a></span><span data-tool="reach" data-tool-path="?t=tos-cn-beijing.volces.com" hidden><a>Проверить доступность снаружи</a></span><span data-tool="check" hidden><a>Пройти полную проверку</a></span></p><div class="lp-ct"><h3>Азия</h3><ul class="lp-rs"><li>Пекин · Китай<code>cn-beijing</code></li><li>Шанхай · Китай<code>cn-shanghai</code></li><li>Гуанчжоу · Китай<code>cn-guangzhou</code></li><li>Гонконг · Гонконг (САР)<code>cn-hongkong</code></li><li>Джохор · Малайзия<code>ap-southeast-1</code></li><li>Джакарта · Индонезия<code>ap-southeast-3</code></li></ul></div></section>
   <nav class="vlinks" aria-label="Проверить одного провайдера"><b>Проверить одного провайдера</b><a href="/ru/aws/">AWS</a><a href="/ru/oracle/">Oracle Cloud</a><a href="/ru/vultr/">Vultr</a><a href="/ru/azure/">Microsoft Azure</a><a href="/ru/gcp/">Google Cloud</a><a href="/ru/aliyun/">Alibaba Cloud</a><a href="/ru/tencent/">Tencent Cloud</a><a href="/ru/huawei/">Huawei Cloud</a><a href="/ru/linode/">Akamai (Linode)</a><a href="/ru/digitalocean/">DigitalOcean</a><a href="/ru/ovh/">OVHcloud</a><a href="/ru/hetzner/">Hetzner</a><a href="/ru/ibm/">IBM Cloud</a><a href="/ru/scaleway/">Scaleway</a><a href="/ru/volcengine/" aria-current="page">Volcengine</a><a href="/ru/baidu/">Baidu AI Cloud</a><a href="/ru/naver/">Naver Cloud</a><a href="/ru/ionos/">IONOS Cloud</a><a href="/ru/aruba/">Aruba Cloud</a><a href="/ru/leaseweb/">Leaseweb</a><a href="/ru/gcore/">Gcore</a><a href="/ru/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"ru","paths":{"en":"/volcengine/","zh-CN":"/zh-cn/volcengine/","zh-TW":"/zh-tw/volcengine/","ja":"/ja/volcengine/","ko":"/ko/volcengine/","es":"/es/volcengine/","fr":"/fr/volcengine/","de":"/de/volcengine/","pt":"/pt/volcengine/","ru":"/ru/volcengine/"},"page":{"vendor":"volcengine"}}</script>
-<script src="/assets/l.ru.ac10c7ed39.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.ru.9e0a265d89.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

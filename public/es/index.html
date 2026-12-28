@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"es","paths":{"en":"/","zh-CN":"/zh-cn/","zh-TW":"/zh-tw/","ja":"/ja/","ko":"/ko/","es":"/es/","fr":"/fr/","de":"/de/","pt":"/pt/","ru":"/ru/"},"page":{}}</script>
-<script src="/assets/l.es.23d9295b46.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.es.3c291ae238.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>측정하는 AWS 리전 37곳</h2><p>AWS는 DynamoDB /ping 측정 지점으로 측정해요. 위에서 리전을 고르고 '테스트 시작'을 누르면, 모든 요청이 브라우저에서 AWS로 바로 가요.</p><div class="lp-ct"><h3>아시아</h3><ul class="lp-rs"><li>홍콩 · 홍콩(중국 특별행정구)<code>ap-east-1</code></li><li>타이베이 · 중국 대만<code>ap-east-2</code></li><li>도쿄 · 일본<code>ap-northeast-1</code></li><li>서울 · 대한민국<code>ap-northeast-2</code></li><li>오사카 · 일본<code>ap-northeast-3</code></li><li>뭄바이 · 인도<code>ap-south-1</code></li><li>하이데라바드 · 인도<code>ap-south-2</code></li><li>싱가포르<code>ap-southeast-1</code></li><li>자카르타 · 인도네시아<code>ap-southeast-3</code></li><li>쿠알라룸푸르 · 말레이시아<code>ap-southeast-5</code></li><li>방콕 · 태국<code>ap-southeast-7</code></li><li>베이징 · 중국<code>cn-north-1</code></li><li>닝샤 · 중국<code>cn-northwest-1</code></li></ul></div><div class="lp-ct"><h3>북미</h3><ul class="lp-rs"><li>버지니아 북부 · 미국<code>us-east-1</code></li><li>오하이오 · 미국<code>us-east-2</code></li><li>캘리포니아 북부 · 미국<code>us-west-1</code></li><li>오리건 · 미국<code>us-west-2</code></li><li>몬트리올 · 캐나다<code>ca-central-1</code></li><li>캘거리 · 캐나다<code>ca-west-1</code></li><li>케레타로 · 멕시코<code>mx-central-1</code></li></ul></div><div class="lp-ct"><h3>유럽</h3><ul class="lp-rs"><li>프랑크푸르트 · 독일<code>eu-central-1</code></li><li>취리히 · 스위스<code>eu-central-2</code></li><li>더블린 · 아일랜드<code>eu-west-1</code></li><li>런던 · 영국<code>eu-west-2</code></li><li>파리 · 프랑스<code>eu-west-3</code></li><li>스톡홀름 · 스웨덴<code>eu-north-1</code></li><li>밀라노 · 이탈리아<code>eu-south-1</code></li><li>마드리드 · 스페인<code>eu-south-2</code></li></ul></div><div class="lp-ct"><h3>오세아니아</h3><ul class="lp-rs"><li>시드니 · 오스트레일리아<code>ap-southeast-2</code></li><li>멜버른 · 오스트레일리아<code>ap-southeast-4</code></li><li>오클랜드 · 뉴질랜드<code>ap-southeast-6</code></li></ul></div><div class="lp-ct"><h3>남미</h3><ul class="lp-rs"><li>상파울루 · 브라질<code>sa-east-1</code></li></ul></div><div class="lp-ct"><h3>중동</h3><ul class="lp-rs"><li>텔아비브 · 이스라엘<code>il-central-1</code></li><li>아랍에미리트 · 아랍에미리트<code>me-central-1</code></li></ul></div><div class="lp-ct"><h3>아프리카</h3><ul class="lp-rs"><li>케이프타운 · 남아프리카<code>af-south-1</code></li></ul></div><div class="lp-ct"><h3>직접 추가</h3><ul class="lp-rs"><li>me-west-1<code>me-west-1</code></li><li>sa-west-1<code>sa-west-1</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>측정하는 AWS 리전 37곳</h2><p>AWS는 DynamoDB /ping 측정 지점으로 측정해요. 위에서 리전을 고르고 '테스트 시작'을 누르면, 모든 요청이 브라우저에서 AWS로 바로 가요.</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=dynamodb.us-east-1.amazonaws.com" hidden><a>16개 지역에서 AWS 엔드포인트 Ping</a></span><span data-tool="reach" data-tool-path="?t=dynamodb.us-east-1.amazonaws.com" hidden><a>외부에서 접속되는지 확인</a></span><span data-tool="check" hidden><a>전체 점검하기</a></span></p><div class="lp-ct"><h3>아시아</h3><ul class="lp-rs"><li>홍콩 · 홍콩(중국 특별행정구)<code>ap-east-1</code></li><li>타이베이 · 중국 대만<code>ap-east-2</code></li><li>도쿄 · 일본<code>ap-northeast-1</code></li><li>서울 · 대한민국<code>ap-northeast-2</code></li><li>오사카 · 일본<code>ap-northeast-3</code></li><li>뭄바이 · 인도<code>ap-south-1</code></li><li>하이데라바드 · 인도<code>ap-south-2</code></li><li>싱가포르<code>ap-southeast-1</code></li><li>자카르타 · 인도네시아<code>ap-southeast-3</code></li><li>쿠알라룸푸르 · 말레이시아<code>ap-southeast-5</code></li><li>방콕 · 태국<code>ap-southeast-7</code></li><li>베이징 · 중국<code>cn-north-1</code></li><li>닝샤 · 중국<code>cn-northwest-1</code></li></ul></div><div class="lp-ct"><h3>북미</h3><ul class="lp-rs"><li>버지니아 북부 · 미국<code>us-east-1</code></li><li>오하이오 · 미국<code>us-east-2</code></li><li>캘리포니아 북부 · 미국<code>us-west-1</code></li><li>오리건 · 미국<code>us-west-2</code></li><li>몬트리올 · 캐나다<code>ca-central-1</code></li><li>캘거리 · 캐나다<code>ca-west-1</code></li><li>케레타로 · 멕시코<code>mx-central-1</code></li></ul></div><div class="lp-ct"><h3>유럽</h3><ul class="lp-rs"><li>프랑크푸르트 · 독일<code>eu-central-1</code></li><li>취리히 · 스위스<code>eu-central-2</code></li><li>더블린 · 아일랜드<code>eu-west-1</code></li><li>런던 · 영국<code>eu-west-2</code></li><li>파리 · 프랑스<code>eu-west-3</code></li><li>스톡홀름 · 스웨덴<code>eu-north-1</code></li><li>밀라노 · 이탈리아<code>eu-south-1</code></li><li>마드리드 · 스페인<code>eu-south-2</code></li></ul></div><div class="lp-ct"><h3>오세아니아</h3><ul class="lp-rs"><li>시드니 · 오스트레일리아<code>ap-southeast-2</code></li><li>멜버른 · 오스트레일리아<code>ap-southeast-4</code></li><li>오클랜드 · 뉴질랜드<code>ap-southeast-6</code></li></ul></div><div class="lp-ct"><h3>남미</h3><ul class="lp-rs"><li>상파울루 · 브라질<code>sa-east-1</code></li></ul></div><div class="lp-ct"><h3>중동</h3><ul class="lp-rs"><li>텔아비브 · 이스라엘<code>il-central-1</code></li><li>아랍에미리트 · 아랍에미리트<code>me-central-1</code></li></ul></div><div class="lp-ct"><h3>아프리카</h3><ul class="lp-rs"><li>케이프타운 · 남아프리카<code>af-south-1</code></li></ul></div><div class="lp-ct"><h3>직접 추가</h3><ul class="lp-rs"><li>me-west-1<code>me-west-1</code></li><li>sa-west-1<code>sa-west-1</code></li></ul></div></section>
   <nav class="vlinks" aria-label="업체별로 측정하기"><b>업체별로 측정하기</b><a href="/ko/aws/" aria-current="page">AWS</a><a href="/ko/oracle/">Oracle Cloud</a><a href="/ko/vultr/">Vultr</a><a href="/ko/azure/">Microsoft Azure</a><a href="/ko/gcp/">Google Cloud</a><a href="/ko/aliyun/">Alibaba Cloud</a><a href="/ko/tencent/">Tencent Cloud</a><a href="/ko/huawei/">Huawei Cloud</a><a href="/ko/linode/">Akamai (Linode)</a><a href="/ko/digitalocean/">DigitalOcean</a><a href="/ko/ovh/">OVHcloud</a><a href="/ko/hetzner/">Hetzner</a><a href="/ko/ibm/">IBM Cloud</a><a href="/ko/scaleway/">Scaleway</a><a href="/ko/volcengine/">Volcengine</a><a href="/ko/baidu/">Baidu AI Cloud</a><a href="/ko/naver/">Naver Cloud</a><a href="/ko/ionos/">IONOS Cloud</a><a href="/ko/aruba/">Aruba Cloud</a><a href="/ko/leaseweb/">Leaseweb</a><a href="/ko/gcore/">Gcore</a><a href="/ko/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"ko","paths":{"en":"/aws/","zh-CN":"/zh-cn/aws/","zh-TW":"/zh-tw/aws/","ja":"/ja/aws/","ko":"/ko/aws/","es":"/es/aws/","fr":"/fr/aws/","de":"/de/aws/","pt":"/pt/aws/","ru":"/ru/aws/"},"page":{"vendor":"aws"}}</script>
-<script src="/assets/l.ko.c7c5bbc881.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.ko.071612b049.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

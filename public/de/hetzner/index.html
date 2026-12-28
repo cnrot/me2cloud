@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>Die 6 Regionen von Hetzner, die wir testen</h2><p>Hetzner wird über seine Speedtest-Messpunkte gemessen. Wähl oben die Regionen und tippe auf „Test starten“; jede Anfrage geht von deinem Browser direkt an Hetzner.</p><div class="lp-ct"><h3>Asien</h3><ul class="lp-rs"><li>Singapur<code>sin</code></li></ul></div><div class="lp-ct"><h3>Nordamerika</h3><ul class="lp-rs"><li>Ashburn · Vereinigte Staaten<code>ash</code></li><li>Hillsboro · Vereinigte Staaten<code>hil</code></li></ul></div><div class="lp-ct"><h3>Europa</h3><ul class="lp-rs"><li>Falkenstein · Deutschland<code>fsn1</code></li><li>Nürnberg · Deutschland<code>nbg1</code></li><li>Helsinki · Finnland<code>hel1</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>Die 6 Regionen von Hetzner, die wir testen</h2><p>Hetzner wird über seine Speedtest-Messpunkte gemessen. Wähl oben die Regionen und tippe auf „Test starten“; jede Anfrage geht von deinem Browser direkt an Hetzner.</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=fsn1-speed.hetzner.com" hidden><a>Einen Hetzner-Endpunkt von 16 Standorten aus anpingen</a></span><span data-tool="reach" data-tool-path="?t=fsn1-speed.hetzner.com" hidden><a>Prüfen, ob er von außen erreichbar ist</a></span><span data-tool="check" hidden><a>Einen kompletten Check machen</a></span></p><div class="lp-ct"><h3>Asien</h3><ul class="lp-rs"><li>Singapur<code>sin</code></li></ul></div><div class="lp-ct"><h3>Nordamerika</h3><ul class="lp-rs"><li>Ashburn · Vereinigte Staaten<code>ash</code></li><li>Hillsboro · Vereinigte Staaten<code>hil</code></li></ul></div><div class="lp-ct"><h3>Europa</h3><ul class="lp-rs"><li>Falkenstein · Deutschland<code>fsn1</code></li><li>Nürnberg · Deutschland<code>nbg1</code></li><li>Helsinki · Finnland<code>hel1</code></li></ul></div></section>
   <nav class="vlinks" aria-label="Einen Anbieter testen"><b>Einen Anbieter testen</b><a href="/de/aws/">AWS</a><a href="/de/oracle/">Oracle Cloud</a><a href="/de/vultr/">Vultr</a><a href="/de/azure/">Microsoft Azure</a><a href="/de/gcp/">Google Cloud</a><a href="/de/aliyun/">Alibaba Cloud</a><a href="/de/tencent/">Tencent Cloud</a><a href="/de/huawei/">Huawei Cloud</a><a href="/de/linode/">Akamai (Linode)</a><a href="/de/digitalocean/">DigitalOcean</a><a href="/de/ovh/">OVHcloud</a><a href="/de/hetzner/" aria-current="page">Hetzner</a><a href="/de/ibm/">IBM Cloud</a><a href="/de/scaleway/">Scaleway</a><a href="/de/volcengine/">Volcengine</a><a href="/de/baidu/">Baidu AI Cloud</a><a href="/de/naver/">Naver Cloud</a><a href="/de/ionos/">IONOS Cloud</a><a href="/de/aruba/">Aruba Cloud</a><a href="/de/leaseweb/">Leaseweb</a><a href="/de/gcore/">Gcore</a><a href="/de/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"de","paths":{"en":"/hetzner/","zh-CN":"/zh-cn/hetzner/","zh-TW":"/zh-tw/hetzner/","ja":"/ja/hetzner/","ko":"/ko/hetzner/","es":"/es/hetzner/","fr":"/fr/hetzner/","de":"/de/hetzner/","pt":"/pt/hetzner/","ru":"/ru/hetzner/"},"page":{"vendor":"hetzner"}}</script>
-<script src="/assets/l.de.18591755c8.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.de.7065f0292d.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

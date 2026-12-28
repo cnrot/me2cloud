@@ -233,13 +233,38 @@
   const RULE_NAMES = { clash: "Clash / Mihomo", surge: "Surge", shadowrocket: "Shadowrocket", quanx: "Quantumult X", loon: "Loon", singbox: "sing-box", xray: "Xray / v2rayN", omega: "SwitchyOmega", plain: "" };
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fromEntries = (pairs) => {
+    const o = {};
+    for (const [k, v] of pairs) o[k] = v;
+    return o;
+  };
+  const timeoutSignal = (ms) => {
+    try {
+      if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
+    } catch (e) {
+    }
+    try {
+      const c = new AbortController();
+      setTimeout(() => c.abort(), ms);
+      return c.signal;
+    } catch (e) {
+      return void 0;
+    }
+  };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const fmt = (v) => v == null || !isFinite(v) ? "\u2013" : v < 10 ? v.toFixed(1) : String(Math.round(v));
   const caret = '<svg xmlns="http://www.w3.org/2000/svg" class="caret" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 4l2.5 2.5L7.5 4"/></svg>';
   const LANG = document.documentElement.lang || "en";
   const plural = {};
-  const pk = (lang, k, v) => v && typeof v.n === "number" ? k + "_" + (plural[lang] = plural[lang] || new Intl.PluralRules(lang)).select(v.n) : null;
+  const pluralRules = (lang) => {
+    try {
+      if (typeof Intl !== "undefined" && typeof Intl.PluralRules === "function") return new Intl.PluralRules(lang);
+    } catch (e) {
+    }
+    return { select: () => "other" };
+  };
+  const pk = (lang, k, v) => v && typeof v.n === "number" ? k + "_" + (plural[lang] = plural[lang] || pluralRules(lang)).select(v.n) : null;
   const t = (k, v) => {
     var _a, _b;
     const p = pk(LANG, k, v);
@@ -619,7 +644,7 @@
       "https://cloudflare-dns.com/dns-query?ct=application/dns-json&type=A&name=" + q
     ]) {
       try {
-        const j = await (await fetch(url, { headers: { accept: "application/dns-json" }, credentials: "omit", signal: AbortSignal.timeout(5e3) })).json();
+        const j = await (await fetch(url, { headers: { accept: "application/dns-json" }, credentials: "omit", signal: timeoutSignal(5e3) })).json();
         if (j.Status === 3) return { nx: true };
         if (j.Status !== 0) continue;
         const a = (j.Answer || []).filter((x) => x.type === 1);
@@ -903,7 +928,7 @@
   const probe = (ep, m, signal) => m === "IMG" ? probeImg(ep.url, S.timeout, signal) : probeFetch(ep.url, m, S.timeout, signal, ep.nobust, ep.noacao);
   async function corsCheck(ep) {
     try {
-      const res = await fetch(ep.nobust ? ep.url : bust(ep.url), { method: "GET", mode: "cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(S.timeout) });
+      const res = await fetch(ep.nobust ? ep.url : bust(ep.url), { method: "GET", mode: "cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", signal: timeoutSignal(S.timeout) });
       logReq(ep.url, "CORS", 0);
       if (ep.expect) return (await res.text()).includes(ep.expect);
       return res.status > 0;
@@ -1062,7 +1087,7 @@
     try {
       const last = JSON.parse(localStorage.getItem(RES_KEY));
       if (!last || !last.res) return;
-      if (scoped) last.res = Object.fromEntries(Object.entries(last.res).filter(([id]) => S.vendors.includes(isCdn(id) ? id : id.split(":")[0])));
+      if (scoped) last.res = fromEntries(Object.entries(last.res).filter(([id]) => S.vendors.includes(isCdn(id) ? id : id.split(":")[0])));
       applySnapshot(last, true);
     } catch (e) {
     }
@@ -1085,10 +1110,10 @@
   async function getTrace() {
     const u = "https://speed.cloudflare.com/cdn-cgi/trace";
     try {
-      const r = await fetch(u, { cache: "no-store", signal: AbortSignal.timeout(6e3) });
+      const r = await fetch(u, { cache: "no-store", signal: timeoutSignal(6e3) });
       const tx = await r.text();
       logReq(u, "GET", 0);
-      if (/^ip=/m.test(tx)) return { url: u, data: Object.fromEntries(tx.trim().split("\n").map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)])) };
+      if (/^ip=/m.test(tx)) return { url: u, data: fromEntries(tx.trim().split("\n").map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)])) };
     } catch (e) {
       logReq(u, "GET", null);
     }
@@ -1169,7 +1194,7 @@
     };
     const ipOne1 = async (f, u, rx) => {
       try {
-        const x = await (await fetch(bust(u), { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(5e3) })).text();
+        const x = await (await fetch(bust(u), { cache: "no-store", credentials: "omit", signal: timeoutSignal(5e3) })).text();
         const m = rx.exec(x), ip = m ? m[1].trim() : "";
         if (ip && f === 6 === ip.includes(":")) {
           logReq(u, "GET", 0);
@@ -1191,7 +1216,7 @@
       return { ip: "", src: "" };
     };
     const meU = "/_ms/me";
-    const meP = fetch(meU, { cache: "no-store", signal: AbortSignal.timeout(5e3) }).then((r) => r.ok ? r.json() : null).then((j) => {
+    const meP = fetch(meU, { cache: "no-store", signal: timeoutSignal(5e3) }).then((r) => r.ok ? r.json() : null).then((j) => {
       if (!j || !j.ip) {
         logReq(location.origin + meU, "GET", null);
         return null;
@@ -1208,7 +1233,7 @@
         httpProtocol: j.http || ""
       };
     }).catch(() => null);
-    const metaP = fetch("https://speed.cloudflare.com/meta", { cache: "no-store", signal: AbortSignal.timeout(6e3) }).then((r) => r.ok ? r.json() : null).then((j) => {
+    const metaP = fetch("https://speed.cloudflare.com/meta", { cache: "no-store", signal: timeoutSignal(6e3) }).then((r) => r.ok ? r.json() : null).then((j) => {
       logReq("https://speed.cloudflare.com/meta", "GET", 0);
       return j;
     }).catch(() => null);
@@ -1216,7 +1241,7 @@
     const pathP = Promise.all([metaP, traceP]).then(([m, tr2]) => m && m.clientIp || tr2 && tr2.data.ip || "");
     const fams = Promise.all([4, 6].map((f) => Promise.all([meP, pathP]).then(([m, ip]) => m && m.family === f && (!ip || ip === m.clientIp) ? { ip: m.clientIp, src: location.hostname } : ipOf(f))));
     const rtcP = S.rtc ? stunIPs() : Promise.resolve(null);
-    const selfP = fetch("/cdn-cgi/trace", { cache: "no-store", signal: AbortSignal.timeout(5e3) }).then((r) => r.ok ? r.text() : "").then((x) => (RX_TRACE.exec(x) || [])[1] || "").catch(() => "");
+    const selfP = fetch("/cdn-cgi/trace", { cache: "no-store", signal: timeoutSignal(5e3) }).then((r) => r.ok ? r.text() : "").then((x) => (RX_TRACE.exec(x) || [])[1] || "").catch(() => "");
     const edgeU = "https://speed.cloudflare.com/__down?bytes=0";
     const edgeP = metaP.then(async (m) => {
       const xs = [], warm = m ? 0 : 1;
@@ -1224,7 +1249,7 @@
         if (i >= warm) step("chk_edge", { i: i - warm + 1, n: 3 });
         const t0 = performance.now();
         try {
-          await fetch(bust(edgeU), { cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(4e3) });
+          await fetch(bust(edgeU), { cache: "no-store", credentials: "omit", signal: timeoutSignal(4e3) });
           if (i >= warm) xs.push(performance.now() - t0);
         } catch (e) {
         }
@@ -2164,7 +2189,7 @@ ${u}loon.list, policy=DIRECT, tag=Me2Cloud, enabled=true`;
     recvFor = P;
     let mod;
     try {
-      mod = await import("/assets/share/share.js?v=11");
+      mod = await import("/assets/share/share.js?v=12");
     } catch (e) {
       recvFor = null;
       clearShareSkel();
@@ -2376,7 +2401,7 @@ ${u}loon.list, policy=DIRECT, tag=Me2Cloud, enabled=true`;
     };
     let mod;
     try {
-      mod = await import("/assets/share/share.js?v=11");
+      mod = await import("/assets/share/share.js?v=12");
     } catch (e) {
       window.msShareDown ? window.msShareDown() : toast(t("share_loadFail"));
       return;
@@ -2465,7 +2490,7 @@ ${u}loon.list, policy=DIRECT, tag=Me2Cloud, enabled=true`;
     applyLang();
     $("#lang").value = LANG;
     $$("[data-tool]").forEach((el) => {
-      const u = toolUrl(el.dataset.tool), a = el.querySelector("a");
+      const u = toolUrl(el.dataset.tool, el.dataset.toolPath || ""), a = el.querySelector("a");
       if (!u || !a) return el.remove();
       a.href = u;
       a.target = "_blank";

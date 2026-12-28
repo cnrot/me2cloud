@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>計測しているVultrの 33 リージョン</h2><p>Vultrは Looking Glass の計測先で測ります。上でリージョンを選んで「テスト開始」を押すと、リクエストはすべてブラウザからVultrへ直接届きます。</p><div class="lp-ct"><h3>アジア</h3><ul class="lp-rs"><li>バンガロール · インド<code>blr</code></li><li>ムンバイ · インド<code>bom</code></li><li>デリー首都圏 · インド<code>del</code></li><li>ソウル · 韓国<code>icn</code></li><li>大阪 · 日本<code>itm</code></li><li>東京 · 日本<code>nrt</code></li><li>シンガポール<code>sgp</code></li></ul></div><div class="lp-ct"><h3>北米</h3><ul class="lp-rs"><li>アトランタ · アメリカ合衆国<code>atl</code></li><li>ダラス · アメリカ合衆国<code>dfw</code></li><li>ニュージャージー · アメリカ合衆国<code>ewr</code></li><li>ホノルル · アメリカ合衆国<code>hnl</code></li><li>ロサンゼルス · アメリカ合衆国<code>lax</code></li><li>メキシコシティ · メキシコ<code>mex</code></li><li>マイアミ · アメリカ合衆国<code>mia</code></li><li>シカゴ · アメリカ合衆国<code>ord</code></li><li>シアトル · アメリカ合衆国<code>sea</code></li><li>シリコンバレー · アメリカ合衆国<code>sjc</code></li><li>トロント · カナダ<code>yto</code></li></ul></div><div class="lp-ct"><h3>ヨーロッパ</h3><ul class="lp-rs"><li>アムステルダム · オランダ<code>ams</code></li><li>パリ · フランス<code>cdg</code></li><li>フランクフルト · ドイツ<code>fra</code></li><li>ロンドン · イギリス<code>lhr</code></li><li>マドリード · スペイン<code>mad</code></li><li>マンチェスター · イギリス<code>man</code></li><li>ミラノ · イタリア<code>mxp</code></li><li>ストックホルム · スウェーデン<code>sto</code></li><li>ワルシャワ · ポーランド<code>waw</code></li></ul></div><div class="lp-ct"><h3>オセアニア</h3><ul class="lp-rs"><li>メルボルン · オーストラリア<code>mel</code></li><li>シドニー · オーストラリア<code>syd</code></li></ul></div><div class="lp-ct"><h3>南米</h3><ul class="lp-rs"><li>サンパウロ · ブラジル<code>sao</code></li><li>サンティアゴ · チリ<code>scl</code></li></ul></div><div class="lp-ct"><h3>中東</h3><ul class="lp-rs"><li>テルアビブ · イスラエル<code>tlv</code></li></ul></div><div class="lp-ct"><h3>アフリカ</h3><ul class="lp-rs"><li>ヨハネスブルグ · 南アフリカ<code>jnb</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>計測しているVultrの 33 リージョン</h2><p>Vultrは Looking Glass の計測先で測ります。上でリージョンを選んで「テスト開始」を押すと、リクエストはすべてブラウザからVultrへ直接届きます。</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=ams-nl-ping.vultr.com" hidden><a>16 地点から Vultr のエンドポイントに Ping</a></span><span data-tool="reach" data-tool-path="?t=ams-nl-ping.vultr.com" hidden><a>外から接続できるか確認</a></span><span data-tool="check" hidden><a>まとめて診断する</a></span></p><div class="lp-ct"><h3>アジア</h3><ul class="lp-rs"><li>バンガロール · インド<code>blr</code></li><li>ムンバイ · インド<code>bom</code></li><li>デリー首都圏 · インド<code>del</code></li><li>ソウル · 韓国<code>icn</code></li><li>大阪 · 日本<code>itm</code></li><li>東京 · 日本<code>nrt</code></li><li>シンガポール<code>sgp</code></li></ul></div><div class="lp-ct"><h3>北米</h3><ul class="lp-rs"><li>アトランタ · アメリカ合衆国<code>atl</code></li><li>ダラス · アメリカ合衆国<code>dfw</code></li><li>ニュージャージー · アメリカ合衆国<code>ewr</code></li><li>ホノルル · アメリカ合衆国<code>hnl</code></li><li>ロサンゼルス · アメリカ合衆国<code>lax</code></li><li>メキシコシティ · メキシコ<code>mex</code></li><li>マイアミ · アメリカ合衆国<code>mia</code></li><li>シカゴ · アメリカ合衆国<code>ord</code></li><li>シアトル · アメリカ合衆国<code>sea</code></li><li>シリコンバレー · アメリカ合衆国<code>sjc</code></li><li>トロント · カナダ<code>yto</code></li></ul></div><div class="lp-ct"><h3>ヨーロッパ</h3><ul class="lp-rs"><li>アムステルダム · オランダ<code>ams</code></li><li>パリ · フランス<code>cdg</code></li><li>フランクフルト · ドイツ<code>fra</code></li><li>ロンドン · イギリス<code>lhr</code></li><li>マドリード · スペイン<code>mad</code></li><li>マンチェスター · イギリス<code>man</code></li><li>ミラノ · イタリア<code>mxp</code></li><li>ストックホルム · スウェーデン<code>sto</code></li><li>ワルシャワ · ポーランド<code>waw</code></li></ul></div><div class="lp-ct"><h3>オセアニア</h3><ul class="lp-rs"><li>メルボルン · オーストラリア<code>mel</code></li><li>シドニー · オーストラリア<code>syd</code></li></ul></div><div class="lp-ct"><h3>南米</h3><ul class="lp-rs"><li>サンパウロ · ブラジル<code>sao</code></li><li>サンティアゴ · チリ<code>scl</code></li></ul></div><div class="lp-ct"><h3>中東</h3><ul class="lp-rs"><li>テルアビブ · イスラエル<code>tlv</code></li></ul></div><div class="lp-ct"><h3>アフリカ</h3><ul class="lp-rs"><li>ヨハネスブルグ · 南アフリカ<code>jnb</code></li></ul></div></section>
   <nav class="vlinks" aria-label="事業者ごとに測る"><b>事業者ごとに測る</b><a href="/ja/aws/">AWS</a><a href="/ja/oracle/">Oracle Cloud</a><a href="/ja/vultr/" aria-current="page">Vultr</a><a href="/ja/azure/">Microsoft Azure</a><a href="/ja/gcp/">Google Cloud</a><a href="/ja/aliyun/">Alibaba Cloud</a><a href="/ja/tencent/">Tencent Cloud</a><a href="/ja/huawei/">Huawei Cloud</a><a href="/ja/linode/">Akamai (Linode)</a><a href="/ja/digitalocean/">DigitalOcean</a><a href="/ja/ovh/">OVHcloud</a><a href="/ja/hetzner/">Hetzner</a><a href="/ja/ibm/">IBM Cloud</a><a href="/ja/scaleway/">Scaleway</a><a href="/ja/volcengine/">Volcengine</a><a href="/ja/baidu/">Baidu AI Cloud</a><a href="/ja/naver/">Naver Cloud</a><a href="/ja/ionos/">IONOS Cloud</a><a href="/ja/aruba/">Aruba Cloud</a><a href="/ja/leaseweb/">Leaseweb</a><a href="/ja/gcore/">Gcore</a><a href="/ja/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"ja","paths":{"en":"/vultr/","zh-CN":"/zh-cn/vultr/","zh-TW":"/zh-tw/vultr/","ja":"/ja/vultr/","ko":"/ko/vultr/","es":"/es/vultr/","fr":"/fr/vultr/","de":"/de/vultr/","pt":"/pt/vultr/","ru":"/ru/vultr/"},"page":{"vendor":"vultr"}}</script>
-<script src="/assets/l.ja.3c9e5d247a.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.ja.e5d59b8411.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>我们测的 7 个Gcore区域</h2><p>Gcore用它的 对象存储 地址测速。在上面选好区域，点「开始测试」，每个请求都由你的浏览器直接发给Gcore。</p><div class="lp-ct"><h3>亚洲</h3><ul class="lp-rs"><li>阿拉木图 · 哈萨克斯坦<code>s-kal2</code></li><li>新加坡<code>s-sgc1</code></li></ul></div><div class="lp-ct"><h3>北美</h3><ul class="lp-rs"><li>芝加哥 · 美国<code>s-drc2</code></li></ul></div><div class="lp-ct"><h3>欧洲</h3><ul class="lp-rs"><li>卢森堡<code>s-ed1</code></li><li>锡尼什 · 葡萄牙<code>s-ndp1-2</code></li><li>锡尼什 2 · 葡萄牙<code>s-ndp1-3</code></li><li>伦敦 · 英国<code>s-ndlo-2</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>我们测的 7 个Gcore区域</h2><p>Gcore用它的 对象存储 地址测速。在上面选好区域，点「开始测试」，每个请求都由你的浏览器直接发给Gcore。</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=luxembourg-2.storage.gcore.dev" hidden><a>从 16 个地区 Ping 一个 Gcore 地址</a></span><span data-tool="reach" data-tool-path="?t=luxembourg-2.storage.gcore.dev" hidden><a>看能不能从外面连上</a></span><span data-tool="check" hidden><a>做一次完整体检</a></span></p><div class="lp-ct"><h3>亚洲</h3><ul class="lp-rs"><li>阿拉木图 · 哈萨克斯坦<code>s-kal2</code></li><li>新加坡<code>s-sgc1</code></li></ul></div><div class="lp-ct"><h3>北美</h3><ul class="lp-rs"><li>芝加哥 · 美国<code>s-drc2</code></li></ul></div><div class="lp-ct"><h3>欧洲</h3><ul class="lp-rs"><li>卢森堡<code>s-ed1</code></li><li>锡尼什 · 葡萄牙<code>s-ndp1-2</code></li><li>锡尼什 2 · 葡萄牙<code>s-ndp1-3</code></li><li>伦敦 · 英国<code>s-ndlo-2</code></li></ul></div></section>
   <nav class="vlinks" aria-label="按厂商测"><b>按厂商测</b><a href="/zh-cn/aws/">AWS</a><a href="/zh-cn/oracle/">甲骨文云</a><a href="/zh-cn/vultr/">Vultr</a><a href="/zh-cn/azure/">微软 Azure</a><a href="/zh-cn/gcp/">Google Cloud</a><a href="/zh-cn/aliyun/">阿里云</a><a href="/zh-cn/tencent/">腾讯云</a><a href="/zh-cn/huawei/">华为云</a><a href="/zh-cn/linode/">Akamai (Linode)</a><a href="/zh-cn/digitalocean/">DigitalOcean</a><a href="/zh-cn/ovh/">OVHcloud</a><a href="/zh-cn/hetzner/">Hetzner</a><a href="/zh-cn/ibm/">IBM Cloud</a><a href="/zh-cn/scaleway/">Scaleway</a><a href="/zh-cn/volcengine/">火山引擎</a><a href="/zh-cn/baidu/">百度智能云</a><a href="/zh-cn/naver/">Naver Cloud</a><a href="/zh-cn/ionos/">IONOS Cloud</a><a href="/zh-cn/aruba/">Aruba Cloud</a><a href="/zh-cn/leaseweb/">Leaseweb</a><a href="/zh-cn/gcore/" aria-current="page">Gcore</a><a href="/zh-cn/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"zh-CN","paths":{"en":"/gcore/","zh-CN":"/zh-cn/gcore/","zh-TW":"/zh-tw/gcore/","ja":"/ja/gcore/","ko":"/ko/gcore/","es":"/es/gcore/","fr":"/fr/gcore/","de":"/de/gcore/","pt":"/pt/gcore/","ru":"/ru/gcore/"},"page":{"vendor":"gcore"}}</script>
-<script src="/assets/l.zh-cn.e43ce4df4b.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.zh-cn.9e91811d94.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>

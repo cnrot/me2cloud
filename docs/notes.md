@@ -189,3 +189,33 @@ Technical reasons behind choices the code does not explain, and what was measure
   that, at the price of all 230 pages changing on every build and the deploy size, the CDN cache and `npm run check`
   moving with it, for a gap that only lasts the propagation window; it waits until a deployment is actually seen
   serving an old page while green.
+- **The mobile result-row LCP is saved or shared results arriving after the app script (2026-12-28).** Live RUM
+  (last 24 h, mobile, 36 loads with an element row): `#main>section.hero>h1` is 79% at p75 2,168 ms; the row's
+  sub-line `#groups>…span.r-nm>span` is 8% (3 loads) at p75 11,416 ms; `#cliCmd` is 8% at 1,172 ms. The result-row
+  element only exists after the script fills it: on a local brotli mirror at 375×667, 400 ms RTT / 400 kbps / 4× CPU,
+  a fresh load paints h1 at 1,880 ms, a returning load with saved results paints h1 at 1,708 ms and the rows appear
+  at 6,462 ms (DCL 6,464 ms), and a share link's banner text is the LCP (9.5–15.2 s across runs). The gate is the app script
+  (258 KB raw / 49.9 KB brotli) plus the dynamic share/codec imports, not result rendering or progress updates.
+  No safe change was made for the row itself: rendering saved rows before the app script would duplicate the
+  endpoint/city/i18n logic and risk showing a wrong value first; a placeholder is not an LCP candidate; preloading
+  app.js competes with the render-blocking stylesheet that holds h1 (79% of loads); splitting the bundle is a build
+  change with no demonstrated benefit for an 8% mobile tail. Revisit if share-receiver or result-row loads rise.
+  On share links only, the pre-paint now `modulepreload`s `share.js?v=12` and `codec.js?v=1`, the files the banner
+  and decoder need; on the same throttled mirror the banner appeared at 13.6–15.2 s without and 12.4–12.5 s with (two
+  runs each), FCP 1.7–1.9 s → 1.2 s, and non-share pages are unchanged.
+- **Old-kernel call-site fallbacks (2026-12-28).** The build target is ES2019 syntax (Chrome 70 / Safari 12), but
+  runtime functions are not transpiled. `Object.fromEntries` (Chrome 73 / Safari 12.1) was used in the provider
+  page's saved-result filter and in the Cloudflare trace parser; both now use a small `fromEntries()` loop.
+  `Intl.PluralRules` (Chrome 63 / Safari 13) and `AbortSignal.timeout` (Chrome 103 / Safari 16) are also supplied by
+  the shell on 1ms.dog, but now have call-site fallbacks too (the `"other"` plural form and an AbortController timer),
+  so a self-hosted or embedded copy does not break on a missing function. Verified in Playwright with
+  `Object.fromEntries`, `Intl.PluralRules`, `Intl.DisplayNames` and `AbortSignal.timeout` deleted: the provider page
+  restores saved results, the network check finishes, and a share link decodes, with no page errors.
+- **Provider pages link to the other checks (2026-12-28).** Each provider landing page has one small line under its
+  intro: ping one of that provider's endpoints from 16 locations (Global Ping), check whether it is reachable from
+  outside (Reach Check), or run a full network checkup (Network X-Ray). The targets come from the shell's
+  `<meta name="ping|reach|check">` through `toolUrl()`; without those metas (self-hosted) the line is removed. The
+  ping/reach links pass the provider's first endpoint host as `?t=`. Route Trace is not duplicated here: it already
+  sits on every region's result details with that region's host. The region chips now wrap instead of using
+  `white-space: nowrap`, which had made long German/Russian region names scroll the page sideways at 375 px (now 0
+  overflow in all 10 languages).

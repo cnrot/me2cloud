@@ -365,6 +365,7 @@ export default {
   lp_h2: "The {n} {v} regions we test",
   lp_h2_one: "The {n} {v} region we test",
   lp_intro: "{v} is measured through its {k} endpoints. Choose regions above and press Start test; every request goes from your browser straight to {v}.",
+  lp_ping: "Ping a {v} endpoint from 16 locations", lp_reach: "Check whether it is reachable from outside", lp_check: "Run a full network checkup",
   lp_all: "Test all {v} clouds and {n} regions to see which is closest to you",
   nav_h: "Test a single provider",
   ipTip: "In IPv6 mode, regions without IPv6 are marked.",

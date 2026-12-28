@@ -463,10 +463,13 @@ a.dl { font-size: 12.5px; color: var(--fg); align-self: flex-start; }
 .lp { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 .lp h2 { margin: 0; font-size: 16px; }
 .lp p { margin: 0; color: var(--muted); font-size: 13.5px; max-width: 760px; }
+.lp-rel { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.lp-rel:empty { display: none; }
+.lp-rel a.tl { white-space: normal; }
 .lp-ct { display: flex; flex-direction: column; gap: 6px; }
 .lp-ct h3 { margin: 6px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
 .lp-rs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.lp-rs li { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--soft); white-space: nowrap; }
+.lp-rs li { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--soft); white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .lp-rs li code { background: none; padding: 0; color: var(--muted); font-size: 11px; margin-left: 4px; }
 .vlinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 12.5px; }
 .vlinks b { color: var(--muted); font-weight: 500; }

@@ -30,7 +30,12 @@
         if (location.hash.slice(0, 3) === "#s=") {
           n = 1; d.setAttribute("data-share", ""); d.setAttribute("data-view", "share");
           var sl = d.ownerDocument.createElement("link");
-          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=10"; d.ownerDocument.head.appendChild(sl);
+          sl.rel = "stylesheet"; sl.href = "/assets/share/share.css?v=12"; d.ownerDocument.head.appendChild(sl);
+          // the banner and the decoder are fetched by the app script; start them now so a shared result opens sooner
+          var ml = d.ownerDocument.createElement("link");
+          ml.rel = "modulepreload"; ml.href = "/assets/share/share.js?v=12"; d.ownerDocument.head.appendChild(ml);
+          var mc = d.ownerDocument.createElement("link");
+          mc.rel = "modulepreload"; mc.href = "/assets/share/codec.js?v=1"; d.ownerDocument.head.appendChild(mc);
         }
         else if (list) for (var i = 0; i < list.length; i++) if (!seen[list[i]]) { seen[list[i]] = 1; n++; }
         if (n) H = n * (n <= 2 ? 84 : n <= 5 ? 60 : 46) + 94;
@@ -87,7 +92,7 @@
 <!-- No font preload. It started beside the render-blocking stylesheet and the two competed for the same pipe, so the
      h1 waited for its styles: on a 400 kbps line the preload cost ~400 ms of first paint. The face is font-display:
      swap, so the text paints in the fallback at once either way; the preload only made the swap itself earlier. -->
-<link rel="stylesheet" href="/assets/app.147cdf8f8e.css">
+<link rel="stylesheet" href="/assets/app.ea5a42c275.css">
 </head>
 <body>
 <main class="app" id="main" tabindex="-1">
@@ -199,7 +204,7 @@
   </section>
 
 
-  <section class="card lp" id="lpRegions"><h2>Les 16 régions Tencent Cloud que nous testons</h2><p>Tencent Cloud est mesuré via ses points COS. Choisissez les régions ci-dessus et cliquez sur Lancer le test : chaque requête part de votre navigateur directement vers Tencent Cloud.</p><div class="lp-ct"><h3>Asie</h3><ul class="lp-rs"><li>Pékin · Chine<code>ap-beijing</code></li><li>Nankin · Chine<code>ap-nanjing</code></li><li>Shanghai · Chine<code>ap-shanghai</code></li><li>Canton · Chine<code>ap-guangzhou</code></li><li>Chengdu · Chine<code>ap-chengdu</code></li><li>Chongqing · Chine<code>ap-chongqing</code></li><li>Hong Kong · R.A.S. chinoise de Hong Kong<code>ap-hongkong</code></li><li>Singapour<code>ap-singapore</code></li><li>Jakarta · Indonésie<code>ap-jakarta</code></li><li>Séoul · Corée du Sud<code>ap-seoul</code></li><li>Bangkok · Thaïlande<code>ap-bangkok</code></li><li>Tokyo · Japon<code>ap-tokyo</code></li></ul></div><div class="lp-ct"><h3>Amérique du Nord</h3><ul class="lp-rs"><li>Silicon Valley · États-Unis<code>na-siliconvalley</code></li><li>Virginie · États-Unis<code>na-ashburn</code></li></ul></div><div class="lp-ct"><h3>Europe</h3><ul class="lp-rs"><li>Francfort · Allemagne<code>eu-frankfurt</code></li></ul></div><div class="lp-ct"><h3>Amérique du Sud</h3><ul class="lp-rs"><li>São Paulo · Brésil<code>sa-saopaulo</code></li></ul></div></section>
+  <section class="card lp" id="lpRegions"><h2>Les 16 régions Tencent Cloud que nous testons</h2><p>Tencent Cloud est mesuré via ses points COS. Choisissez les régions ci-dessus et cliquez sur Lancer le test : chaque requête part de votre navigateur directement vers Tencent Cloud.</p><p class="lp-rel"><span data-tool="ping" data-tool-path="?t=cos.ap-beijing.myqcloud.com" hidden><a>Ping d’un point Tencent Cloud depuis 16 emplacements</a></span><span data-tool="reach" data-tool-path="?t=cos.ap-beijing.myqcloud.com" hidden><a>Vérifier s’il est joignable depuis l’extérieur</a></span><span data-tool="check" hidden><a>Faire un bilan complet</a></span></p><div class="lp-ct"><h3>Asie</h3><ul class="lp-rs"><li>Pékin · Chine<code>ap-beijing</code></li><li>Nankin · Chine<code>ap-nanjing</code></li><li>Shanghai · Chine<code>ap-shanghai</code></li><li>Canton · Chine<code>ap-guangzhou</code></li><li>Chengdu · Chine<code>ap-chengdu</code></li><li>Chongqing · Chine<code>ap-chongqing</code></li><li>Hong Kong · R.A.S. chinoise de Hong Kong<code>ap-hongkong</code></li><li>Singapour<code>ap-singapore</code></li><li>Jakarta · Indonésie<code>ap-jakarta</code></li><li>Séoul · Corée du Sud<code>ap-seoul</code></li><li>Bangkok · Thaïlande<code>ap-bangkok</code></li><li>Tokyo · Japon<code>ap-tokyo</code></li></ul></div><div class="lp-ct"><h3>Amérique du Nord</h3><ul class="lp-rs"><li>Silicon Valley · États-Unis<code>na-siliconvalley</code></li><li>Virginie · États-Unis<code>na-ashburn</code></li></ul></div><div class="lp-ct"><h3>Europe</h3><ul class="lp-rs"><li>Francfort · Allemagne<code>eu-frankfurt</code></li></ul></div><div class="lp-ct"><h3>Amérique du Sud</h3><ul class="lp-rs"><li>São Paulo · Brésil<code>sa-saopaulo</code></li></ul></div></section>
   <nav class="vlinks" aria-label="Tester un seul fournisseur"><b>Tester un seul fournisseur</b><a href="/fr/aws/">AWS</a><a href="/fr/oracle/">Oracle Cloud</a><a href="/fr/vultr/">Vultr</a><a href="/fr/azure/">Microsoft Azure</a><a href="/fr/gcp/">Google Cloud</a><a href="/fr/aliyun/">Alibaba Cloud</a><a href="/fr/tencent/" aria-current="page">Tencent Cloud</a><a href="/fr/huawei/">Huawei Cloud</a><a href="/fr/linode/">Akamai (Linode)</a><a href="/fr/digitalocean/">DigitalOcean</a><a href="/fr/ovh/">OVHcloud</a><a href="/fr/hetzner/">Hetzner</a><a href="/fr/ibm/">IBM Cloud</a><a href="/fr/scaleway/">Scaleway</a><a href="/fr/volcengine/">Volcengine</a><a href="/fr/baidu/">Baidu AI Cloud</a><a href="/fr/naver/">Naver Cloud</a><a href="/fr/ionos/">IONOS Cloud</a><a href="/fr/aruba/">Aruba Cloud</a><a href="/fr/leaseweb/">Leaseweb</a><a href="/fr/gcore/">Gcore</a><a href="/fr/yandex/">Yandex Cloud</a></nav>
   <footer><span id="footTxt"></span> · <a href="https://github.com/yt1988/me2cloud" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
@@ -286,7 +291,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script type="application/json" id="me2-data">{"lang":"fr","paths":{"en":"/tencent/","zh-CN":"/zh-cn/tencent/","zh-TW":"/zh-tw/tencent/","ja":"/ja/tencent/","ko":"/ko/tencent/","es":"/es/tencent/","fr":"/fr/tencent/","de":"/de/tencent/","pt":"/pt/tencent/","ru":"/ru/tencent/"},"page":{"vendor":"tencent"}}</script>
-<script src="/assets/l.fr.8e4ca5ac3e.js"></script>
-<script src="/app.c16fe35251.js"></script>
+<script src="/assets/l.fr.e008ab5be2.js"></script>
+<script src="/app.1c7efacbcd.js"></script>
 </body>
 </html>
